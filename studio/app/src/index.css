@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* VoiceLab / VoiceCore Electric Theme */
+  --color-black: #000000;
+  --color-surface: #050505;
+  --color-surface-elevated: #0a0a0a;
+  --color-surface-muted: #0f0f0f;
+  --color-border: #1a1a1a;
+  --color-border-subtle: #141414;
+  
+  /* Electric Brand Colors */
+  --color-purple: #9E00FF;
+  --color-blue: #0084FF;
+  --color-cyan: #00F0FF;
+  --color-magenta: #E020FF;
+  --color-green: #39FF14;
+  
+  /* Text */
+  --color-text: #fafafa;
+  --color-text-muted: #a1a1aa;
+  --color-text-subtle: #71717a;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-black);
+  color: var(--color-text);
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded font-medium transition-all duration-150 focus:outline-none;
+    border: 1px solid transparent;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-cyan) 100%);
+    color: #000;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(0, 132, 255, 0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+    transform: translateY(-1px);
+  }
+  
+  .btn-secondary {
+    background-color: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    border-color: var(--color-border);
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    border-color: var(--color-blue);
+  }
+  
+  .input {
+    @apply w-full px-3 py-2 rounded text-white placeholder-zinc-500 focus:outline-none;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .input:focus {
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 2px rgba(0, 132, 255, 0.2);
+  }
+  
+  .card {
+    @apply rounded-lg;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+  }
+}
+
+/* Electric glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 132, 255, 0.4);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+}
+.glow-purple {
+  box-shadow: 0 0 20px rgba(158, 0, 255, 0.4);
+}
+
+/* Scrollbar - minimal electric */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blue);
+}
+
+/* Audio element */
+audio {
+  width: 100%;
+  height: 36px;
+}
+audio::-webkit-media-controls-panel {
+  background-color: var(--color-surface);
+}
+
+/* Range slider - electric */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--color-blue);
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--color-blue);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--color-cyan);
+  box-shadow: 0 0 15px var(--color-cyan);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-blue);
+  color: #000;
+}

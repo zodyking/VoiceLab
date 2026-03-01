@@ -1,0 +1,30 @@
+# VoiceLab Backend Dependencies
+
+# Web framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# Data validation
+pydantic>=2.5.0
+
+# HTTP client
+aiohttp>=3.9.0
+httpx>=0.26.0
+
+# Audio processing
+librosa>=0.10.1
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# Recording (cross-platform)
+sounddevice>=0.4.6
+soundcard>=0.4.2
+
+# AI/ML models
+huggingface-hub>=0.20.0
+transformers>=4.36.0
+torch>=2.1.0
+
+# Optional: GPU acceleration (install separately)
+# torch with CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu121

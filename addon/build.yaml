@@ -1,0 +1,12 @@
+build_from:
+  amd64: ghcr.io/home-assistant/amd64-base-debian:bookworm
+  aarch64: ghcr.io/home-assistant/aarch64-base-debian:bookworm
+  armv7: ghcr.io/home-assistant/armv7-base-debian:bookworm
+args:
+  TARGETARCH: amd64
+  TARGETVARIANT: ""
+labels:
+  org.opencontainers.image.title: VoiceCore
+  org.opencontainers.image.description: Lightweight TTS with Wyoming protocol
+  org.opencontainers.image.source: https://github.com/user/voicecore
+  org.opencontainers.image.licenses: MIT

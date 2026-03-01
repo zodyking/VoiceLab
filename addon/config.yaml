@@ -1,0 +1,41 @@
+name: VoiceCore
+version: "0.1.0"
+slug: voicecore
+description: Lightweight text-to-speech engine with Wyoming protocol support
+url: https://github.com/user/voicecore
+arch:
+  - amd64
+  - aarch64
+  - armv7
+init: false
+homeassistant: "2023.8.0"
+map:
+  - share:rw
+ports:
+  10200/tcp: 10200
+  5000/tcp: 5000
+ports_description:
+  10200/tcp: Wyoming protocol
+  5000/tcp: HTTP API
+discovery:
+  - wyoming
+options:
+  voice: en_US-lessac-medium
+  speaker: 0
+  length_scale: 1.0
+  noise_scale: 0.667
+  noise_w: 0.333
+  max_piper_procs: 1
+  debug_logging: false
+  update_voices: true
+schema:
+  voice: str
+  speaker: int
+  length_scale: float
+  noise_scale: float
+  noise_w: float
+  max_piper_procs: int
+  debug_logging: bool
+  update_voices: bool
+startup: application
+boot: auto

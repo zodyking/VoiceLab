@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tts-engine"
+version = "0.1.0"
+description = "Lightweight TTS engine with Wyoming protocol support"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "wyoming>=1.7.0",
+    "onnxruntime>=1.16.0",
+    "numpy>=1.24.0",
+    "piper-phonemize>=1.1.0",
+]
+
+[project.optional-dependencies]
+http = [
+    "wyoming[http]>=1.7.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+tts-engine = "server.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
